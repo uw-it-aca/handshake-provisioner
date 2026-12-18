@@ -3,6 +3,16 @@ gateway:
   hostnames:
     - handshake-test.axdd.s.uw.edu
 
+proxyServer:
+  enabled: true
+  locations: |
+    location /static/ {
+      alias /static/;
+      expires 30d;
+      add_header Cache-Control "public, immutable";
+      access_log off;
+    }
+
 autoscaling:
   enabled: false
 lifecycle:
